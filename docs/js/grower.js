@@ -92,7 +92,7 @@ export function grow(samples, sourcePos, settings) {
             const growDirection = growDirections.get(nodeIdx);
             normalize(growDirection);
             const pos = srcNode.pos.map((x, k) => x + growDist * growDirection[k]);
-            if (srcNode.children.some((child) => distance(nodes[child].pos, pos) <= 0.0001)) {
+            if (srcNode.children.some((child) => distance(nodes[child].pos, pos) <= 0.01 * growDist)) {
                 // this node is stuck in a loop, trying to produce the same children
                 aliveNodes[i] = aliveNodes[aliveNodes.length - 1];
                 aliveNodes.pop();
