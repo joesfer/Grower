@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Growing Organic Structures</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="style.css">
+	<script type="module" src="js/app.js"></script>
+</head>
+<body>
+	<form id="tools">
+		<label>Model
+			<select id="model">
+				<option value="bunny">Bunny</option>
+				<option value="spot">Cow</option>
+				<option value="open">Open OBJ file…</option>
+			</select>
+		</label>
+		<fieldset>
+			<legend>Dragging on the model</legend>
+			<label><input type="radio" name="tool" value="rotate" checked> Rotate</label>
+			<label><input type="radio" name="tool" value="block"> Block</label>
+			<label><input type="radio" name="tool" value="allow"> Allow</label>
+			<label><input type="radio" name="tool" value="start"> Move start</label>
+		</fieldset>
+		<div class="buttons">
+			<button type="button" id="clearPaint">Clear paint</button>
+		</div>
+	</form>
+
+	<canvas id="view" tabindex="0" aria-label="The structure in 3D. Arrow keys rotate it, and plus and minus zoom."></canvas>
+
+	<form id="playback">
+		<button type="button" id="play" class="primary">Grow</button>
+		<label class="wide">Length <input type="range" id="length" min="0" max="1" step="0.001" value="1"></label>
+		<label><input type="checkbox" id="showSurface"> Surface</label>
+		<label><input type="checkbox" id="showAttractors"> Attractors</label>
+	</form>
+	<p id="status" role="status"></p>
+
+	<form id="settings">
+		<label>Attractors <input type="range" id="samples" min="2" max="4.4" step="any" value="3.69897" data-power="10"><output></output></label>
+		<label>Search radius <input type="range" id="searchRadius" min="-3" max="0" step="any" value="-0.30103" data-power="10"><output></output></label>
+		<label>Kill radius <input type="range" id="killRadius" min="-3" max="-1" step="any" value="-2" data-power="10"><output></output></label>
+		<label>Grow distance <input type="range" id="growDist" min="-2.5" max="-1.3" step="any" value="-2" data-power="10"><output></output></label>
+		<label>Max neighbours <input type="range" id="maxNeighbors" min="0" max="2" step="any" value="1" data-power="10"><output></output></label>
+		<label>Thickness <input type="range" id="thickness" min="0.002" max="0.1" step="0.001" value="0.03"><output></output></label>
+		<label>Tube sections <input type="range" id="tubeSections" min="3" max="24" step="1" value="8"><output></output></label>
+		<div class="buttons">
+			<button type="button" id="resetSettings">Reset settings</button>
+			<button type="button" id="save">Save OBJ</button>
+		</div>
+	</form>
+
+	<input type="file" id="modelFile" accept=".obj" hidden>
+</body>
+</html>
