@@ -97,7 +97,14 @@ export function createMesh(nodes: GrowerNode[], thickness: Float64Array, radius:
 		} else if (node.parent !== NO_PARENT) {
 			axis = direction(nodes[node.parent], node);
 		}
-		const ox = cross(axis, node.surfaceNormal);
+		let ox = cross(axis, node.surfaceNormal);
+		let length = Math.hypot(...ox);
+		if (length < 1e-6) {
+			// the branch goes straight out of the surface, so any other direction will do
+			ox = cross(axis, Math.abs(axis[0]) < 0.5 ? [1, 0, 0] : [0, 1, 0]);
+			length = Math.hypot(...ox) || 1;
+		}
+		ox = [ox[0] / length, ox[1] / length, ox[2] / length];
 		const oy = cross(axis, ox);
 
 		// The tube rests on the surface, instead of being cut by it
