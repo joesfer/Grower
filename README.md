@@ -16,7 +16,7 @@ GitHub Pages publishes `docs/` from the `master` branch. To change the code, edi
 
 ```sh
 npm install
-npm test         # checks the results against the recorded ones in test/fixtures/
+npm test
 npm run build    # compiles src/ into docs/js/
 ```
 
