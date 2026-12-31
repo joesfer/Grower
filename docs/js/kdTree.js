@@ -47,9 +47,9 @@ export class KdTree {
     }
     /**
      * Finds up to maxNeighbors points closer than the radius, and writes their indices to result, nearest first.
-     * Returns how many there are.
+     * Returns how many there are. The points where active is 0 don't count.
      */
-    nearestNeighbors(x, y, z, radius, maxNeighbors, result) {
+    nearestNeighbors(x, y, z, radius, maxNeighbors, result, active) {
         if (this.distances.length < maxNeighbors)
             this.distances = new Float64Array(maxNeighbors);
         const { points, order, axis, distances } = this;
@@ -68,7 +68,7 @@ export class KdTree {
             else
                 search(middle + 1, end);
             const squaredDistance = (points[p] - x) ** 2 + (points[p + 1] - y) ** 2 + (points[p + 2] - z) ** 2;
-            if (squaredDistance < limit) {
+            if (squaredDistance < limit && (!active || active[point])) {
                 // insert it in order, dropping the furthest one if the list is full
                 let i = found < maxNeighbors ? found++ : maxNeighbors - 1;
                 for (; i > 0 && distances[i - 1] > squaredDistance; i--) {

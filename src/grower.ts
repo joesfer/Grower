@@ -91,12 +91,9 @@ export function grow(samples: Samples, sourcePos: Vector, settings: GrowerSettin
 		const affectedPoints: number[] = [];
 		for (const aliveNode of aliveNodes) {
 			const { pos } = nodes[aliveNode];
-			const found = knn.nearestNeighbors(pos[0], pos[1], pos[2], searchRadius, maxNeighbors, neighbors);
+			const found = knn.nearestNeighbors(pos[0], pos[1], pos[2], searchRadius, maxNeighbors, neighbors, activeAttractors);
 			for (let j = 0; j < found; j++) {
 				const neighbor = neighbors[j];
-				// Attractors that are already dead take up places in the list of neighbors too
-				if (!activeAttractors[neighbor]) continue;
-
 				if (affectedAt[neighbor] !== iteration) {
 					affectedAt[neighbor] = iteration;
 					affectedPoints.push(neighbor);
@@ -145,11 +142,14 @@ export function grow(samples: Samples, sourcePos: Vector, settings: GrowerSettin
 		}
 		for (const node of newNodes) aliveNodes.push(node);
 
-		// use the new nodes to kill the attractors around them
+		// use the new nodes to kill all the attractors around them
 		for (const node of newNodes) {
 			const { pos } = nodes[node];
-			const found = knn.nearestNeighbors(pos[0], pos[1], pos[2], killRadius, maxNeighbors, neighbors);
-			for (let j = 0; j < found; j++) activeAttractors[neighbors[j]] = 0;
+			let found;
+			do {
+				found = knn.nearestNeighbors(pos[0], pos[1], pos[2], killRadius, maxNeighbors, neighbors, activeAttractors);
+				for (let j = 0; j < found; j++) activeAttractors[neighbors[j]] = 0;
+			} while (found === maxNeighbors);
 		}
 	}
 
