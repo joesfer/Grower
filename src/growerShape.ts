@@ -83,11 +83,10 @@ export function createMesh(nodes: GrowerNode[], thickness: Float64Array, radius:
 		if (!active[i]) continue;
 		const node = nodes[i];
 
-		// The ring faces the thickest child. If they are all tips without any thickness, it shrinks to a point.
+		// The ring faces the thickest child.
 		let axis: Vector = [1, 0, 0];
 		if (node.children.length > 0) {
-			axis = [0, 0, 0];
-			let largestThickness = 0;
+			let largestThickness = -1;
 			for (const child of node.children) {
 				if (thickness[child] > largestThickness) {
 					largestThickness = thickness[child];
